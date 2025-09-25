@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Web Dev Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" /></link>
+  <style>
+    body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: conic-gradient(mistyrose ,lightpink,salmon,ivory,lemonchiffon,Moccasin,lightgoldenrodyellow,Bisque);
+  color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.chat-container {
+  width: 100%;
+  max-width: 700px;
+  padding: 20px;
+  color:black;
+}
+
+h1 {
+  font-family: 'times';
+  text-align: center;
+  color:black;
+  margin-bottom: 10px;
+  box-shadow: 0px 5px 5px rgba(0,0,0,0.3)
+  ;
+  border-radius:20px;
+  backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+background:none;
+border:1px solid black;
+}
+
+.chat-box{
+position: relative;
+margin-top: 15px;
+margin-bottom: 20px;
+border-radius: 10px;
+overflow: hidden;
+/* Dark background for code */
+}
+
+.message {
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.user {
+    text-align: right;
+    color:midnightblue; 
+    font-family: 'Segoe UI', sans-serif;
+    background:none; /* Hot Pink Bubble */
+    padding: 10px 15px;
+    border-radius: 20px 20px 5px 20px;
+    max-width: 80%;
+    margin-left: auto;
+    box-shadow: 0 5px 5px rgba(0,0,0,0.3);
+border:1px solid black;
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+  
+}
+
+.bot {
+    text-align: left;
+    color:black; 
+    font-family: 'Segoe UI', sans-serif;
+    background-color:none; /* Light Gray Bubble */
+    padding: 10px 15px;
+    border-radius: 20px 20px 20px 5px;
+    max-width: 80%;
+    margin-right: auto;
+    box-shadow: 0px 5px 5px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+border:1px solid black;
+}
+pre {
+    padding: 15px;
+    margin: 0; 
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #abb2bf; /* Light text color */
+    background-color: transparent; 
+    border-radius: 0;
+}
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+align-items: flex-end;
+}
+
+textarea {
+flex: 1;
+padding: 12px;
+border-radius: 30px;
+color: black;
+font-size: 16px;
+resize: none;
+height: 20px;
+box-shadow:0px 2px 2px rgba(0,0,0,0.8);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(5px);
+transition: all 0.3s ease; /* Added transition */
+position:fixed;
+bottom:20px;
+left:20px;
+width:55%;
+border:none;
+border-top:1px solid black;
+background:none;
+}
+textarea: focus { /* New Focus Style */ outline: none;
+box-shadow: 0 0 5px 2px rgba(255, 105, 180, 0.6);
+}
+
+#send{
+  position:fixed;
+  bottom:26px;
+  right:65px;
+  padding:10px;
+  border-radius:50%;
+  font-size:20px;
+  border:none;
+  box-shadow:0px 3px 3px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+  width:43px;
+  border-top:1px solid black;
+  background:none;
+}
+#mouth{
+  position:fixed;
+bottom:25px;
+right:10px;
+padding:10px;
+border-radius:50%;
+font-size:20px;
+border:none;
+box-shadow:0px 3px 3px rgba(0, 0, 0, 0.3);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+border-top:1px solid black;
+background:none;
+}
+
+
+p{
+  padding-left:10px
+  padding-right:10px
+  text-align:center;
+  color:black;
+  border-left:2px solid black;
+  border-radius:5px;
+  text-size:2px;
+  font-family:times;
+  box-shadow:0px 1px 1px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+}
+
+copy-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  box-shadow:none;
+}
+.copy-btn:hover {
+  background: #007bff;
+  color: white;
+}
+.code-lang {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 10px;
+  background-color: #555;
+  color: #fff;
+  font-size: 10px;
+  border-radius: 8px 0 8px 0;
+  z-index: 10;
+}
+.chat-box code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+}
+.file-upload-btn{
+  font-size:35px;
+  height:39px;
+  width:30px;
+  color:black;
+  position:fixed;
+  bottom:70px;
+  box-shadow:0.5px 0.5px 3px rgba(1,1,1,0.5);
+  padding-right:15px;
+  padding-bottom:10px;
+  margin:0px;
+  border-radius:50%;
+  backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+  border-top:1px solid black;
+  right:35px;
+}
+.bot ul {
+  list-style-type: disc;
+  /* बुलेट पॉइंट के लिए */
+  padding-left: 20px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.bot li {
+  margin-bottom: 5px;
+}
+
+</style>
+</head>
+
+<body>
+  
+</div>
+  <div class="chat-container">
+    <h1> Hello I am Santosh Your A.I.agent</h1>
+   <div id="notice"><h3>NOTICE:</h3>
+   <p>
+     I am not a large language model like GPT ,Gemin,Hyper AI ,Deepseek and Grok.But I am able to take user in- put and can able to provide accurate and simplify answer...
+   </p></div>
+    <div id="chatBox" class="chat-box"></div>
+    <div id="lAbl">
+    <label for="fileUpload" class="file-upload-btn" title="Upload Image">
+  <i class="fas fa-image"></i>
+</label>
+</div>
+    
+       <div class="input-group">
+      
+      <input type="file" id="fileUpload" accept="image/*" style="display: none;" onchange="handleFileChange(this)">
+      
+      <textarea id="userInput" placeholder="Ask anything..."></textarea>
+      <button id="send"onclick="sendMessage()" title="Send Message">➤</button>
+      <button id="mouth" onclick="startVoice()" title="Voice Input"><i class="fa-solid fa-microphone-lines fa-beat" style="color: #000000;"></i></button>
+    </div>
+
+  </div>
+  
+  <!-- JSZip & FileSaver for optional zip download later -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  
+  <script>
+    // NOTE: Gemini 2.5 Flash supports Multimodal (text + image input).
+    // For pure Image Generation, you would need a separate API (e.g., Imagen)
+    // and URL/logic. This code provides a PLACEHOLDER for image generation.
+    const API_KEY = "AIzaSyBxtKhkN95QrKkYJgqCVKCOtqcpUMe2nUk"; // Replace with your Gemini API Key
+    const TEXT_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
+    
+    const chatBox = document.getElementById("chatBox");
+    let uploadedFile = null; // Global variable to store uploaded file data
+
+    /* --- Core Chat Functions --- */
+
+
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const userText = input.value.trim();
+      
+      if (!userText && !uploadedFile) return; // Only send if text or file is present
+      
+      // Display user message, including file info if uploaded
+      const fileInfo = uploadedFile ? ` [Image: ${uploadedFile.mimeType}]` : '';
+      addMessage("user", userText + fileInfo);
+      
+      input.value = "";
+      
+      // Call the API function
+      getBotResponse(userText, uploadedFile);
+      
+      // Reset the file input after sending
+      document.getElementById("fileUpload").value = ''; 
+      uploadedFile = null;
+    }
+
+    function addMessage(sender, text, isImageRequest = false) {
+      const msg = document.createElement("div");
+      msg.className = `message ${sender}`;
+      
+      if (isImageRequest) {
+          // Placeholder for image generation response
+          msg.innerHTML = `🖼️ **Image Generation Request** 🖼️ <br> 
+                           *I recognize this is an image request for: **${text}**. <br> 
+                           To fully implement this, you would need to call a dedicated image generation API (like Imagen) here.*`;
+      } else if (sender === "bot" && text.includes("```")) {
+        // Handle code blocks with the new modern style
+        const parsed = parseCode(text);
+        msg.innerHTML = simpleMarkdownToHtml(text);
+      } else {
+        msg.innerText = text;
+      }
+      
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    /* --- Code Display & Handling Functions --- */
+
+    function parseCode(text) {
+      // Replaces markdown code blocks (```lang ... ```) with the new .code-block structure
+      return text.replace(/```(\w+)?([\s\S]*?)```/g, (_, lang, code) => {
+        const languageLabel = lang ? `<span class="code-lang">${lang.toUpperCase()}</span>` : '';
+        return `<div class="code-block">${languageLabel}<pre><code>${escapeHtml(code.trim())}</code></pre><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>`;
+      });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+    
+    // Function to handle code copy button (NEW)
+    function copyCode(button) {
+        const codeBlock = button.previousElementSibling.querySelector('code');
+        navigator.clipboard.writeText(codeBlock.innerText)
+            .then(() => {
+                button.innerText = 'Copied!';
+                setTimeout(() => { button.innerText = 'Copy'; }, 2000);
+            })
+            .catch(err => {
+                console.error('Could not copy text: ', err);
+                alert('Failed to copy code.');
+            });
+    }
+
+    /* --- API & Multimodal Logic --- */
+    
+    function isImageGenerationPrompt(prompt) {
+        const lowerPrompt = prompt.toLowerCase();
+        // Check for common image generation keywords
+        return lowerPrompt.includes("generate an image") ||
+               lowerPrompt.includes("draw me") ||
+               lowerPrompt.includes("create a picture") ||
+               lowerPrompt.includes("image of");
+    }
+
+    async function getBotResponse(prompt, fileData) {
+      const thinking = document.createElement("div");
+      thinking.className = "message bot";
+      thinking.innerText = "Typing...";
+      chatBox.appendChild(thinking);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      
+      try {
+        // 1. Check for Image Generation Prompt
+        if (isImageGenerationPrompt(prompt) && !fileData) {
+            thinking.remove();
+            addMessage("bot", prompt, true); 
+            return;
+        }
+        
+        // 2. Prepare Contents Array for Gemini 2.5 Flash (Text/Multimodal)
+        const contents = [{ parts: [] }];
+        const systemInstruction="You are a concise, helpful, and focused AI agent. Only provide detailed answers to the user when they explicitly ask for 'detailed' or 'in detail'. Otherwise, finish the answer within one to two line.";
+
+        // Add file data (image) if present (Multimodal Input)
+        if (fileData) {
+            contents[0].parts.push({ 
+                inlineData: { 
+                    data: fileData.base64, 
+                    mimeType: fileData.mimeType 
+                } 
+            });
+        }
+        
+        // Add the main text prompt
+        contents[0].parts.push({ text: prompt });
+        const res = await fetch(TEXT_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: contents,tools:[{googleSearch:{} }]
+            
+          })
+        });
+        
+        if (!res.ok) {
+            const errorData = await res.json(); 
+            const errorMessage = errorData.error?.message || `API Status: ${res.status} ${res.statusText}`;
+            
+            console.error("API Request Failed:", errorMessage, errorData);
+            throw new Error(`API Error: ${errorMessage}`);
+        }
+        
+        const data = await res.json();
+        
+        console.log("Successful API Response Data:", data); 
+
+        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text || 
+                       "❌ API response received, but no text found in candidates.";
+
+        thinking.remove();
+        addMessage("bot", aiText);
+        
+      } catch (err) {
+        thinking.remove();
+        const displayError = err.message.includes("API Error") ? err.message : "⚠️ A network error occurred. Please check your API key and network connection.";
+        addMessage("bot", displayError);
+        console.error("Overall Fetch/API Error:", err);
+      }
+    }
+
+
+    /* --- File Upload Handling (NEW) --- */
+
+    function handleFileChange(input) {
+        if (input.files.length > 0) {
+            const file = input.files[0];
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                // Get Base64 data (only the content part after the comma)
+                const base64Data = e.target.result.split(',')[1];
+                
+                uploadedFile = {
+                    base64: base64Data,
+                    mimeType: file.type
+                };
+                
+                // Alert the user that the file is ready to be sent
+                alert(`File ready: ${file.name}. Now type your question and press send!`);
+            };
+            
+            // Read the file as a Data URL (Base64)
+            reader.readAsDataURL(file);
+        } else {
+            uploadedFile = null;
+        }
+    }
+
+
+    /* --- Voice Input --- */
+
+    function startVoice() {
+      const recognition = new(window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = "en-US";
+      recognition.start();
+      recognition.onresult = (event) => {
+        document.getElementById("userInput").value = event.results[0][0].transcript;
+      };
+      recognition.onerror = (event) => {
+        alert("Voice input error: " + event.error);
+      };
+    }
+        /* --- Helper Function for basic Markdown to HTML --- */
+    function simpleMarkdownToHtml(text) {
+        // 1. Double quotes (e.g., **word**) को <strong> टैग में बदलें
+        let html = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        
+        // 2. Single star points (e.g., * list item) को <li> टैग में बदलें
+        // यह केवल उन लाइनों को देखता है जो * से शुरू होती हैं, और उन्हें <ul>/<li> में लपेटता है
+        const lines = html.split('\n');
+        let inList = false;
+        let finalHtml = '';
+
+        for (const line of lines) {
+            if (line.trim().startsWith('* ')) {
+                if (!inList) {
+                    finalHtml += '<ul>';
+                    inList = true;
+                }
+                // * को हटाकर <li> टैग में लपेटना
+                finalHtml += `<li>${line.trim().substring(2)}</li>`;
+            } else {
+                if (inList) {
+                    finalHtml += '</ul>';
+                    inList = false;
+                }
+                finalHtml += line + '\n';
+            }
+        }
+        if (inList) {
+            finalHtml += '</ul>';
+        }
+        
+        // 3. Newlines (\n) को <br> टैग में बदलें
+        finalHtml = finalHtml.replace(/\n/g, '<br>');
+
+        return finalHtml;
+    }
+
+    
+
+  </script>
+
+</body>
+
+</html>
